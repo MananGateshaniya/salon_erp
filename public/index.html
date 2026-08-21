@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon ERP</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-scissors"></i> Salon ERP
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto" id="mainNavLinks">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showPage('dashboard')">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('appointments')">
+                            <i class="bi bi-calendar-check"></i> Appointments
+                        </a>
+                    </li>
+                    <li class="nav-item" id="billingNavItem">
+                        <a class="nav-link" href="#" onclick="showPage('billing')">
+                            <i class="bi bi-receipt"></i> Invoice
+                        </a>
+                    </li>
+                    <li class="nav-item" id="inventoryNavItem">
+                        <a class="nav-link" href="#" onclick="showPage('inventory')">
+                            <i class="bi bi-box-seam"></i> Inventory
+                        </a>
+                    </li>
+                    <li class="nav-item" id="staffNavItem">
+                        <a class="nav-link" href="#" onclick="showPage('staff')">
+                            <i class="bi bi-people"></i> Staff
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('customers')">
+                            <i class="bi bi-person-hearts"></i> Customers
+                        </a>
+                    </li>
+                    <li class="nav-item" id="servicesNavItem">
+                        <a class="nav-link" href="#" onclick="showPage('services')">
+                            <i class="bi bi-brush"></i> Services
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center text-white">
+                    <div class="dropdown me-3">
+                        <button class="btn btn-outline-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i>
+                            <span id="userName">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header" id="userInfo">Loading...</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a></li>
+                        </ul>
+                    </div>
+                    <span id="currentDateTime" class="me-3"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="container-fluid mt-3">
+        <div id="mainContent">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-3">Loading application...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+        <div id="notificationToast" class="toast" role="alert">
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+    
+    <!-- Emergency Cleanup Button (appears when screen is stuck) -->
+    <button id="emergencyCleanup" class="btn btn-danger position-fixed" 
+            style="bottom: 20px; right: 20px; z-index: 999999; display: none;"
+            onclick="cleanupModalBackdrops(); this.style.display='none';">
+        <i class="bi bi-x-circle"></i> Fix Readonly Screen
+    </button>
+
+    <!-- Export Confirmation Modal -->
+    <div class="modal fade" id="exportConfirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-download"></i> Export Data</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to export this data as CSV?</p>
+                    <p class="text-muted small mb-0" id="exportFileName"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="confirmExport()">
+                        <i class="bi bi-download"></i> Export
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load scripts in exact order -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Core application scripts - app.js must load first -->
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    
+    <!-- Module scripts -->
+    <script src="js/dashboard.js"></script>
+    <script src="js/appointments.js"></script>
+    <script src="js/billing.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/staff.js"></script>
+    <script src="js/customers.js"></script>
+    <script src="js/services.js"></script>
+    
+    <!-- Main app controller - loads last to ensure all modules are available -->
+    <script src="js/app.js"></script>
+</body>
+</html>

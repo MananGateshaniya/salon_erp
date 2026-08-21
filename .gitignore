@@ -1,0 +1,26 @@
+# Dependencies (Don't commit node_modules - huge and downloaded from package.json)
+node_modules/
+
+# Environment Variables (Contains confidential database credentials and passwords)
+.env
+.env.local
+.env.*.local
+
+# Logs (Development and debug logs)
+*.log
+npm-debug.log*
+
+# Lock files (Regenerated from package.json)
+package-lock.json
+
+# IDE (Personal editor configurations)
+.vscode/
+.idea/
+
+# OS (System files)
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
